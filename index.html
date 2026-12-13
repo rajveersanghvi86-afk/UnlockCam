@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnlockCam: download</title>
+<meta name="theme-color" content="#14283F">
+<style>
+  :root { --navy:#1E3A5F; --deep:#14283F; --amber:#F2A541; --ink:#E9EEF4; --muted:#A9B7C8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--deep); color:var(--ink); line-height:1.5; }
+  main { max-width:560px; margin:0 auto; padding:32px 20px 48px; }
+  header { display:flex; align-items:center; gap:16px; margin-bottom:8px; }
+  header svg { width:72px; height:72px; flex:none; border-radius:18px; }
+  h1 { margin:0; font-size:2rem; letter-spacing:-.01em; }
+  .tag { margin:2px 0 0; color:var(--muted); }
+  .download { display:block; text-align:center; margin:28px 0 8px; padding:18px; border-radius:14px; background:var(--amber); color:#1b1b1b; font-weight:700; font-size:1.15rem; text-decoration:none; }
+  .download:active { transform:scale(.98); }
+  .small { color:var(--muted); font-size:.9rem; text-align:center; margin:0 0 28px; }
+  section { background:var(--navy); border-radius:14px; padding:18px 20px; margin:16px 0; }
+  h2 { font-size:1.1rem; margin:0 0 10px; color:var(--amber); }
+  ol, ul { margin:0; padding-left:1.3em; }
+  li { margin:6px 0; }
+  b { color:#fff; }
+  a { color:var(--amber); }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; margin-top:28px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 108 108" aria-hidden="true">
+      <rect width="108" height="108" fill="#1E3A5F"/>
+      <path d="M42,50 L42,42 A12,12 0 0 1 66,42 L66,50" fill="none" stroke="#F2A541" stroke-width="5"/>
+      <rect x="30" y="50" width="48" height="30" rx="4" fill="#F2A541"/>
+      <circle cx="54" cy="65" r="9" fill="#1E3A5F"/>
+      <circle cx="51" cy="63.5" r="2.5" fill="#fff"/>
+    </svg>
+    <div>
+      <h1>UnlockCam</h1>
+      <p class="tag">Takes a front-camera photo every time your phone is unlocked, with the right password or a wrong one.</p>
+    </div>
+  </header>
+
+  <a class="download" href="https://github.com/rajveersanghvi86-afk/UnlockCam/releases/latest/download/UnlockCam.apk">⬇ Download APK</a>
+  <p class="small">For Android 8.0 and newer · photos stay on your phone</p>
+
+  <section>
+    <h2>1 · Install</h2>
+    <ol>
+      <li>Tap <b>Download APK</b> above. If Chrome warns about the file, tap <b>Download anyway</b>.</li>
+      <li>Open the downloaded file. Android will ask to <b>allow installs from Chrome</b>. Turn that on, then go back.</li>
+      <li>Tap <b>Install</b>. If Play Protect asks, tap <b>More details → Install anyway</b>. This happens with any app that isn't from the Play Store.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>2 · Set up</h2>
+    <ol>
+      <li>Open UnlockCam and tap <b>Allow camera + notifications</b>.</li>
+      <li>Tap <b>Turn on wrong-password detection</b>, then <b>Activate</b>.</li>
+      <li>Tap <b>Start watching</b>. A small "UnlockCam is on" notification appears.</li>
+      <li>Test it: lock the phone, enter a wrong PIN once, then unlock properly. Open UnlockCam and you should see two photos.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <ul>
+      <li><b>Xiaomi, Redmi, POCO, Realme, Oppo, Vivo, OnePlus, Samsung:</b> go to Settings → Apps → UnlockCam → Battery and choose <b>Unrestricted</b>, and turn on <b>Autostart</b> if you see it.</li>
+      <li>After a phone restart, open the app and tap <b>Start watching</b> again.</li>
+      <li>A green camera dot flashes for about a second on each photo. Android always shows it.</li>
+      <li>Before uninstalling, tap <b>Turn off wrong-password detection</b> in the app.</li>
+    </ul>
+  </section>
+
+  <footer>Source code: <a href="https://github.com/rajveersanghvi86-afk/UnlockCam">github.com/rajveersanghvi86-afk/UnlockCam</a></footer>
+</main>
+</body>
+</html>
