@@ -43,7 +43,12 @@ class CaptureService : LifecycleService() {
         // Photos are kept inside the app's own folder, so they don't show up in your Gallery.
         fun photoDir(context: Context): File =
             File(context.getExternalFilesDir(Environment.DIRECTORY_PICTURES) ?: context.filesDir, "captures")
-                .apply { mkdirs() }
+                .apply {
+                    mkdirs()
+                    // Extra safety: tells the media scanner to skip this folder, so the
+                    // photos never show up in the Gallery / Photos app.
+                    runCatching { File(this, ".nomedia").createNewFile() }
+                }
 
         fun requestCapture(context: Context, reason: String) {
             if (!isRunning) return

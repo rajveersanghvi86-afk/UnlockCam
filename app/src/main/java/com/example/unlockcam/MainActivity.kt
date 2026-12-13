@@ -30,6 +30,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var status: TextView
     private lateinit var photoList: LinearLayout
+    private var shownCount = 30
     private val adminComponent by lazy { ComponentName(this, AdminReceiver::class.java) }
     private val dpm by lazy { getSystemService(DevicePolicyManager::class.java) }
 
@@ -135,15 +136,16 @@ class MainActivity : AppCompatActivity() {
 
     private fun refresh() {
         fun yn(b: Boolean) = if (b) "ON" else "off"
+        val all = CaptureService.photoDir(this).listFiles()
+            ?.sortedByDescending { it.lastModified() } ?: emptyList()
         status.text = "Camera permission: ${yn(hasCamera())}\n" +
             "Wrong-password detection: ${yn(dpm.isAdminActive(adminComponent))}\n" +
-            "Watching: ${yn(CaptureService.isRunning)}\n"
+            "Watching: ${yn(CaptureService.isRunning)}\n" +
+            "Photos saved: ${all.size}\n"
 
         photoList.removeAllViews()
-        val files = CaptureService.photoDir(this).listFiles()
-            ?.sortedByDescending { it.lastModified() }
-            ?.take(30) ?: emptyList()
-        if (files.isEmpty()) photoList.addView(TextView(this).apply { text = "\nNo photos yet." })
+        val files = all.take(shownCount)
+        if (all.isEmpty()) photoList.addView(TextView(this).apply { text = "\nNo photos yet." })
 
         val fmt = SimpleDateFormat("dd MMM yyyy, hh:mm:ss a", Locale.getDefault())
         for (f in files) {
@@ -160,6 +162,13 @@ class MainActivity : AppCompatActivity() {
             }
             photoList.addView(button("Delete this photo") {
                 f.delete()
+                refresh()
+            })
+        }
+
+        if (all.size > shownCount) {
+            photoList.addView(button("Show 30 more  (${all.size - shownCount} older photos)") {
+                shownCount += 30
                 refresh()
             })
         }
