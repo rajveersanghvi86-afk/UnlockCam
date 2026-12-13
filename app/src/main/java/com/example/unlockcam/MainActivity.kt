@@ -158,6 +158,10 @@ class MainActivity : AppCompatActivity() {
                     adjustViewBounds = true
                 })
             }
+            photoList.addView(button("Delete this photo") {
+                f.delete()
+                refresh()
+            })
         }
     }
 
