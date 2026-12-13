@@ -89,13 +89,16 @@ class CaptureService : LifecycleService() {
 
     private fun goForeground(): Boolean {
         val nm = getSystemService(NotificationManager::class.java)
+        // IMPORTANCE_MIN: silent, no status-bar icon, collapsed at the bottom of the drawer.
+        // This is the quietest a foreground service is allowed to be.
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Watching for unlocks", NotificationManager.IMPORTANCE_LOW)
+            NotificationChannel(CHANNEL_ID, "Background", NotificationManager.IMPORTANCE_MIN)
         )
         val notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_menu_camera)
-            .setContentTitle("UnlockCam is on")
-            .setContentText("A photo is taken whenever the phone is unlocked")
+            .setContentTitle("UnlockCam")
+            .setPriority(NotificationCompat.PRIORITY_MIN)
+            .setShowWhen(false)
             .setOngoing(true)
             .build()
         return try {

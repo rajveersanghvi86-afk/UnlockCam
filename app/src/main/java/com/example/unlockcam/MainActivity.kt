@@ -10,6 +10,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Matrix
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -41,9 +42,10 @@ class MainActivity : AppCompatActivity() {
         }
         status = TextView(this).apply { textSize = 16f }
         root.addView(status)
-        root.addView(button("1. Allow camera + notifications") { askPermissions() })
+        root.addView(button("1. Allow camera") { askPermissions() })
         root.addView(button("2. Turn on wrong-password detection") { enableAdmin() })
         root.addView(button("3. Start watching") { startWatching() })
+        root.addView(button("Hide the notification") { hideNotification() })
         root.addView(button("Stop watching") {
             stopService(Intent(this, CaptureService::class.java))
             status.postDelayed({ refresh() }, 300)
@@ -81,9 +83,25 @@ class MainActivity : AppCompatActivity() {
         ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
 
     private fun askPermissions() {
-        val perms = mutableListOf(Manifest.permission.CAMERA)
-        if (Build.VERSION.SDK_INT >= 33) perms += Manifest.permission.POST_NOTIFICATIONS
-        ActivityCompat.requestPermissions(this, perms.toTypedArray(), 1)
+        ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.CAMERA), 1)
+    }
+
+    // Android makes a background camera app show one notification. It can't be removed from
+    // inside the app, but you can switch it off here, and the app keeps working.
+    private fun hideNotification() {
+        val intent = if (Build.VERSION.SDK_INT >= 26)
+            Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                .putExtra(Settings.EXTRA_CHANNEL_ID, "watching")
+        else
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                .setData(android.net.Uri.fromParts("package", packageName, null))
+        try {
+            startActivity(intent)
+            toast("Turn the switch off to hide it")
+        } catch (e: Exception) {
+            toast("Open Settings > Apps > UnlockCam > Notifications")
+        }
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
