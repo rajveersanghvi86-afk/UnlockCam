@@ -77,9 +77,12 @@ class CaptureService : LifecycleService() {
                 stopSelf()
                 return START_NOT_STICKY
             }
+            // Must be RECEIVER_EXPORTED: ACTION_USER_PRESENT is sent by the system (a different
+            // process). On Android 13+, RECEIVER_NOT_EXPORTED would block it, so correct unlocks
+            // would never be caught. It's a protected broadcast, so only the system can send it.
             ContextCompat.registerReceiver(
                 this, unlockReceiver, IntentFilter(Intent.ACTION_USER_PRESENT),
-                ContextCompat.RECEIVER_NOT_EXPORTED
+                ContextCompat.RECEIVER_EXPORTED
             )
             receiverRegistered = true
             isRunning = true
